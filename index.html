@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#ff6f9c">
+<title>🎀 小桃奈奈的专属厨房</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+button{cursor:pointer;font-family:inherit}
+body{
+  font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  color:#4a3038;background:#ffd7e5;
+  background-image:radial-gradient(#ffc0d5 14%,transparent 15%),radial-gradient(#ffc0d5 14%,transparent 15%);
+  background-size:26px 26px;background-position:0 0,13px 13px;
+}
+#app{max-width:430px;margin:0 auto;min-height:100vh;background:#fff6f9;box-shadow:0 0 30px rgba(232,54,95,.18);position:relative}
+.hidden{display:none!important}
+.coin{vertical-align:-2px}
+
+/* ---------- 顶部 ---------- */
+.hk-top{background:linear-gradient(135deg,#ff9ebd,#ff6f9c);padding:18px 16px 20px;position:relative;overflow:hidden}
+.hk-top::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.3) 15%,transparent 16%);background-size:22px 22px}
+.deco{position:absolute;z-index:1}
+.d1{right:14px;top:10px;font-size:28px}
+.d2{right:52px;top:48px;font-size:15px}
+.d3{right:26px;top:66px;font-size:18px}
+.k-row{display:flex;align-items:center;gap:12px;position:relative;z-index:2}
+.avatar{width:66px;height:66px;background:#fff;border-radius:50%;border:3px solid #ffe3ec;box-shadow:0 3px 8px rgba(0,0,0,.15);display:flex;align-items:center;justify-content:center;padding:7px;flex:0 0 66px}
+.avatar svg{width:100%}
+.k-name{font-size:19px;font-weight:800;color:#fff;text-shadow:0 1px 3px rgba(214,51,96,.45)}
+.k-share{margin-top:7px;border:none;background:#fff;color:#ff5c8d;font-weight:700;font-size:12px;padding:4px 13px;border-radius:999px;box-shadow:0 2px 5px rgba(0,0,0,.12)}
+.k-slogan{position:relative;z-index:2;margin-top:12px;font-size:12px;color:#fff;background:rgba(255,255,255,.25);border-radius:999px;padding:5px 13px;display:inline-block}
+
+/* ---------- Tabs ---------- */
+.tabs{display:flex;gap:2px;background:#fff;border-radius:18px 18px 0 0;margin-top:-12px;position:sticky;top:0;z-index:30;padding:10px 10px 0;box-shadow:0 4px 10px rgba(255,111,156,.08)}
+.tab{border:none;background:none;font-size:14.5px;color:#a98692;padding:8px 12px 12px;font-weight:600;position:relative}
+.tab.active{color:#3f2830;font-weight:800}
+.tab.active::after{content:"";position:absolute;left:50%;transform:translateX(-50%);bottom:4px;width:26px;height:4px;border-radius:4px;background:linear-gradient(90deg,#ff8fb0,#ff5c8d)}
+
+/* ---------- Love 横幅 ---------- */
+.banner{margin:12px 14px;background:linear-gradient(120deg,#ff8fb3,#ff5f8e 55%,#ff87a8);border-radius:16px;padding:18px 16px;text-align:center;color:#fff;position:relative;overflow:hidden;box-shadow:0 6px 14px rgba(255,92,141,.25)}
+.banner::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.25) 12%,transparent 13%);background-size:20px 20px}
+.banner-love{font-size:34px;font-weight:900;letter-spacing:6px;display:flex;justify-content:center;align-items:center;gap:4px;position:relative}
+.mini-kitty{display:inline-flex;width:42px;height:38px;background:#fff;border-radius:50%;padding:4px;align-items:center;justify-content:center}
+.mini-kitty svg{width:100%}
+.banner-sub{font-size:12px;margin-top:8px;opacity:.95;letter-spacing:2px;position:relative}
+
+/* ---------- 菜单双栏 ---------- */
+.menu-wrap{display:flex;align-items:flex-start}
+#cats{width:92px;flex:0 0 92px;position:sticky;top:52px;background:#ffeaf1;border-radius:0 14px 14px 0;padding:6px 0;max-height:calc(100vh - 180px);overflow:auto}
+.cat{display:block;width:100%;border:none;background:none;padding:16px 6px;font-size:13px;color:#8c6b76;position:relative;font-weight:600}
+.cat.active{background:#fff6f9;color:#ff4f7e;font-weight:800}
+.cat.active::before{content:"";position:absolute;left:4px;top:50%;transform:translateY(-50%);width:4px;height:18px;border-radius:4px;background:#ff5c8d}
+#dishes{flex:1;padding:4px 14px 10px 12px;min-width:0}
+.sec-title{font-size:13px;color:#a98692;margin:14px 2px 6px;font-weight:700}
+.sec{scroll-margin-top:60px}
+.dish{display:flex;gap:12px;padding:11px 0;border-bottom:1px dashed #ffd9e6}
+.dish-img{width:78px;height:78px;border-radius:14px;flex:0 0 78px;display:flex;align-items:center;justify-content:center;font-size:40px;position:relative;overflow:hidden;box-shadow:inset 0 0 0 2px rgba(255,255,255,.6)}
+.ribbon{position:absolute;top:9px;left:-17px;transform:rotate(-40deg);background:linear-gradient(90deg,#ff6f9c,#ff4f7e);color:#fff;font-size:9px;font-style:normal;padding:2px 20px;font-weight:700;letter-spacing:1px}
+.dish-info{flex:1;display:flex;flex-direction:column;min-width:0}
+.dish-name{font-size:15.5px;font-weight:800;color:#3f2830}
+.dish-sub{font-size:11px;color:#bb9aa5;margin-top:3px}
+.dish-bottom{margin-top:auto;display:flex;align-items:center;gap:4px}
+.price{color:#e8365f;font-weight:800;font-size:15px}
+.stepper{margin-left:auto;display:flex;align-items:center;gap:8px}
+.btn-add,.btn-sub{width:27px;height:27px;border-radius:50%;border:none;font-size:16px;font-weight:800;display:flex;align-items:center;justify-content:center;line-height:1}
+.btn-add{background:linear-gradient(135deg,#ff7fa8,#ff4f7e);color:#fff;box-shadow:0 3px 6px rgba(255,79,126,.35)}
+.btn-sub{background:#fff;border:1.5px solid #ff9ebd;color:#ff5c8d}
+.qty{font-weight:800;min-width:14px;text-align:center}
+.bar-spacer{height:125px}
+
+/* ---------- 底部结算条 ---------- */
+#bottomBar{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:430px;z-index:40;padding:0 12px 10px}
+.bar-top{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;background:rgba(255,240,246,.96);border-radius:12px 12px 0 0;padding:7px 14px;color:#7c5a66;font-weight:600;box-shadow:0 -2px 8px rgba(255,92,141,.06)}
+.bar-top button{border:none;background:none;font-size:12.5px;color:#7c5a66;font-weight:700}
+.bar-top u{color:#e8365f;font-weight:800}
+.cart-bar{display:flex;align-items:center;background:#432730;border-radius:999px;padding:6px 6px 6px 9px;box-shadow:0 8px 18px rgba(67,39,48,.35)}
+.cart-ic{width:44px;height:44px;background:#5a3542;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;position:relative;margin-right:10px;flex:0 0 44px}
+#cartBadge{position:absolute;top:-4px;right:-4px;background:#ff4f7e;color:#fff;font-size:10px;font-style:normal;min-width:18px;height:18px;border-radius:9px;display:flex;align-items:center;justify-content:center;padding:0 4px;font-weight:800;border:2px solid #432730}
+.cart-mid{flex:1;color:#fff}
+.cart-total{font-weight:800;font-size:17px;display:flex;align-items:center;gap:5px}
+.cart-sub{font-size:10px;color:#c9a3b0;letter-spacing:1.5px}
+#btnCheckout{border:none;background:linear-gradient(135deg,#ff8fb0,#ff4f7e);color:#fff;font-size:16px;font-weight:800;padding:12px 30px;border-radius:999px}
+
+/* ---------- 购物车弹层 ---------- */
+#mask{position:fixed;inset:0;background:rgba(60,20,35,.45);z-index:45}
+#sheet{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:430px;background:#fff;border-radius:22px 22px 0 0;z-index:50;padding:16px 16px 130px;max-height:62vh;overflow:auto;animation:up .22s ease}
+@keyframes up{from{transform:translate(-50%,40px);opacity:.4}to{transform:translate(-50%,0);opacity:1}}
+.sheet-head{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:15px;margin-bottom:4px}
+.btn-clear{border:none;background:none;color:#b08d98;font-size:12px}
+.sheet-item{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed #ffd9e6}
+.si-img{width:46px;height:46px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:24px;flex:0 0 46px}
+.si-name{font-weight:700;font-size:14px}
+.si-price{font-size:12px;color:#e8365f;font-weight:700;margin-top:2px;display:flex;align-items:center;gap:3px}
+
+/* ---------- 子页面（结算/订单） ---------- */
+.subpage{min-height:100vh;background:#fff1f6;padding-bottom:130px}
+.sub-head{position:sticky;top:0;background:linear-gradient(135deg,#ff9ebd,#ff6f9c);color:#fff;font-weight:800;font-size:16px;display:flex;align-items:center;padding:13px 14px;z-index:10}
+.back{border:none;background:rgba(255,255,255,.3);color:#fff;width:30px;height:30px;border-radius:50%;font-size:15px;margin-right:10px;flex:0 0 30px}
+.head-bow{margin-left:auto;font-size:18px}
+.card{background:#fff;border-radius:16px;margin:12px 14px;padding:14px;box-shadow:0 4px 12px rgba(255,92,141,.08)}
+.card-title{font-weight:800;font-size:15px;display:flex;align-items:center;gap:6px;margin-bottom:10px}
+.info-row{display:flex;justify-content:space-between;align-items:center;font-size:13.5px;padding:9px 0;border-bottom:1px solid #fdeef3;gap:10px}
+.info-row:last-child{border:none}
+.info-row .lab{color:#a98692;flex:0 0 auto}
+.info-row .val{text-align:right;word-break:break-all}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid #ffd0de;background:#fff;border-radius:999px;padding:7px 14px;font-size:13px;color:#8c6b76}
+.chip.on{background:linear-gradient(135deg,#ff8fb0,#ff5c8d);color:#fff;border-color:transparent;font-weight:700}
+textarea{width:100%;border:1.5px solid #ffd0de;border-radius:12px;padding:10px;font-size:13px;min-height:72px;resize:none;outline-color:#ff8fb0;font-family:inherit;background:#fff8fa;color:#4a3038}
+.submit-wrap{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;padding:24px 14px 14px;background:linear-gradient(transparent,#fff1f6 45%);z-index:20}
+.btn-primary{width:100%;border:none;background:linear-gradient(135deg,#ff8fb0,#ff4f7e);color:#fff;font-size:16px;font-weight:800;padding:14px;border-radius:999px;box-shadow:0 8px 16px rgba(255,79,126,.3)}
+
+/* 订单条目 */
+.oi{display:flex;gap:10px;padding:10px 0;border-bottom:1px dashed #ffe0ea;align-items:flex-start}
+.oi:last-of-type{border-bottom:none}
+.oi-img{width:62px;height:62px;border-radius:12px;flex:0 0 62px;display:flex;align-items:center;justify-content:center;font-size:31px}
+.oi-name{font-weight:700;font-size:14.5px;padding-top:4px}
+.oi-qty{font-size:12px;color:#b08d98;margin-top:14px}
+.oi-price{margin-left:auto;display:flex;align-items:center;gap:3px;font-weight:700;color:#4a3038;padding-top:4px}
+.o-total{display:flex;justify-content:space-between;align-items:center;padding-top:12px;font-size:13px;color:#a98692;border-top:1px solid #fdeef3;margin-top:2px}
+.o-total .sum{display:flex;align-items:center;gap:4px}
+.o-total b{color:#e8365f;font-size:18px}
+.pill{background:#ffe3ec;color:#ff4f7e;font-size:11px;padding:3px 10px;border-radius:999px;font-weight:700}
+.buyer{display:inline-flex;align-items:center;gap:5px;font-weight:700}
+.mini-av{display:inline-flex;width:24px;height:20px}
+.mini-av svg{width:100%}
+
+/* 订单列表 */
+.order-card{cursor:pointer}
+.oc-top{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:13.5px}
+.oc-time{font-size:12px;color:#a98692;margin:7px 0}
+.oc-emojis{display:flex;flex-wrap:wrap;gap:6px}
+.oc-emojis span{display:inline-flex;width:36px;height:36px;border-radius:9px;align-items:center;justify-content:center;font-size:19px}
+.oc-foot{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:12px;color:#a98692}
+.oc-foot b{color:#e8365f;display:flex;align-items:center;gap:3px;font-size:15px}
+
+/* 空状态 / 关于 */
+.empty{text-align:center;padding:46px 20px 60px;color:#b08d98;font-size:13px;line-height:2}
+.empty .big-kitty{width:96px;margin:0 auto 8px}
+.about-kitty{width:110px;margin:6px auto 10px}
+.about h3{font-size:17px;margin-bottom:4px}
+.about p{font-size:12.5px;color:#a98692;margin-bottom:12px}
+
+/* toast & 爱心 */
+#toast{position:fixed;left:50%;bottom:160px;transform:translateX(-50%);background:rgba(63,40,48,.92);color:#fff;font-size:13px;padding:9px 18px;border-radius:999px;z-index:99;opacity:0;pointer-events:none;transition:.25s;white-space:nowrap}
+#toast.show{opacity:1}
+.heart{position:fixed;bottom:110px;font-size:22px;z-index:98;animation:fly 1.7s ease-out forwards;pointer-events:none}
+@keyframes fly{to{transform:translateY(-300px) scale(1.5);opacity:0}}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- ============ 主页面 ============ -->
+  <div id="page-main">
+    <header class="hk-top">
+      <span class="deco d1">🎀</span><span class="deco d2">🌸</span><span class="deco d3">💗</span>
+      <div class="k-row">
+        <div class="avatar" id="avatarBox"></div>
+        <div>
+          <div class="k-name">小桃奈奈的专属厨房</div>
+          <button class="k-share" onclick="shareKitchen()">🎀 分享厨房</button>
+        </div>
+      </div>
+      <div class="k-slogan">🔉 幸福就是一起吃饭，吃好多好多顿饭~</div>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab active" id="tabBtn-menu" onclick="switchTab('menu')">菜单 (<span id="cntMenu">0</span>)</button>
+      <button class="tab" id="tabBtn-orders" onclick="switchTab('orders')">我的订单 (<span id="cntOrders">0</span>)</button>
+      <button class="tab" id="tabBtn-about" onclick="switchTab('about')">关于我们</button>
+    </nav>
+
+    <div id="tab-menu">
+      <div class="banner">
+        <div class="banner-love">L<span class="mini-kitty" id="bannerKitty"></span>VE</div>
+        <div class="banner-sub">和你吃饭的每一天，都是好日子 ♡</div>
+      </div>
+      <div class="menu-wrap">
+        <aside id="cats"></aside>
+        <section id="dishes"></section>
+      </div>
+      <div class="bar-spacer"></div>
+    </div>
+
+    <div id="tab-orders" class="hidden"></div>
+    <div id="tab-about" class="hidden"></div>
+  </div>
+
+  <!-- ============ 结算页 ============ -->
+  <div id="page-checkout" class="subpage hidden"></div>
+
+  <!-- ============ 订单详情页 ============ -->
+  <div id="page-detail" class="subpage hidden"></div>
+
+  <!-- ============ 底部结算条 ============ -->
+  <div id="bottomBar">
+    <div class="bar-top">
+      <button onclick="randomOrder()">🎲 随机点餐</button>
+      <button onclick="recharge()">我的小土豆余额 <u id="balanceTxt">0</u></button>
+    </div>
+    <div class="cart-bar">
+      <div class="cart-ic" onclick="toggleSheet()">🛒<i id="cartBadge" class="hidden"></i></div>
+      <div class="cart-mid" onclick="toggleSheet()">
+        <div class="cart-total" id="cartTotalTxt"></div>
+        <div class="cart-sub">view cart</div>
+      </div>
+      <button id="btnCheckout" onclick="goCheckout()">去结算</button>
+    </div>
+  </div>
+
+  <!-- 购物车弹层 -->
+  <div id="mask" class="hidden" onclick="closeSheet()"></div>
+  <div id="sheet" class="hidden"></div>
+
+  <div id="toast"></div>
+</div>
+
+<script>
+/* ================= 素材 ================= */
+const KITTY = `<svg viewBox="0 0 140 112" xmlns="http://www.w3.org/2000/svg">
+  <path d="M33,54 C21,20 38,7 57,26 C50,33 40,44 33,54 Z" fill="#fff" stroke="#3f2830" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M107,54 C119,20 102,7 83,26 C90,33 100,44 107,54 Z" fill="#fff" stroke="#3f2830" stroke-width="4" stroke-linejoin="round"/>
+  <ellipse cx="70" cy="68" rx="52" ry="40" fill="#fff" stroke="#3f2830" stroke-width="4"/>
+  <ellipse cx="51" cy="66" rx="4.6" ry="6.4" fill="#3f2830"/>
+  <ellipse cx="89" cy="66" rx="4.6" ry="6.4" fill="#3f2830"/>
+  <ellipse cx="70" cy="78" rx="6.5" ry="4.8" fill="#ffcf3f" stroke="#3f2830" stroke-width="3"/>
+  <g stroke="#3f2830" stroke-width="3.4" stroke-linecap="round">
+    <line x1="10" y1="58" x2="34" y2="62"/><line x1="8" y1="70" x2="33" y2="70"/><line x1="10" y1="82" x2="34" y2="78"/>
+    <line x1="130" y1="58" x2="106" y2="62"/><line x1="132" y1="70" x2="107" y2="70"/><line x1="130" y1="82" x2="106" y2="78"/>
+  </g>
+  <g transform="translate(44,26)">
+    <path d="M-4,-1 C-20,-14 -31,-3 -23,9 C-18,16 -7,11 -4,4 Z" fill="#e8365f" stroke="#3f2830" stroke-width="3.4" stroke-linejoin="round"/>
+    <path d="M4,-1 C20,-14 31,-3 23,9 C18,16 7,11 4,4 Z" fill="#e8365f" stroke="#3f2830" stroke-width="3.4" stroke-linejoin="round"/>
+    <circle cx="0" cy="2" r="7" fill="#ff5c8d" stroke="#3f2830" stroke-width="3.4"/>
+  </g>
+</svg>`;
+const coin = (s=15)=>`<svg class="coin" width="${s}" height="${s}" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10.5" ry="9.5" fill="#f6dca9" stroke="#d8ab63" stroke-width="1.6"/><circle cx="8.6" cy="10.5" r="1.3" fill="#7a552e"/><circle cx="15.4" cy="10.5" r="1.3" fill="#7a552e"/><path d="M8.8 14.6 Q12 17.2 15.2 14.6" stroke="#7a552e" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>`;
+
+/* ================= 菜单数据 ================= */
+const CATS = [
+  {name:'肉食主义', items:[
+    {id:'m1',name:'锅包肉',price:3,emoji:'🍖',bg:'#ffe3d0',sold:32,isNew:true},
+    {id:'m2',name:'溜肉段',price:3,emoji:'🥘',bg:'#ffe8c8',sold:18},
+    {id:'m3',name:'小鸡炖蘑菇',price:3,emoji:'🍗',bg:'#f7e6c9',sold:21},
+    {id:'m4',name:'猪肉炖粉条',price:3,emoji:'🍲',bg:'#fde2d2',sold:15},
+    {id:'m5',name:'铁锅炖大鹅',price:5,emoji:'🦢',bg:'#e8f0e0',sold:7,isNew:true},
+    {id:'m6',name:'酱大骨',price:3,emoji:'🦴',bg:'#f3e3d3',sold:12},
+  ]},
+  {name:'素食主义', items:[
+    {id:'v1',name:'地三鲜',price:2,emoji:'🍆',bg:'#efe6f7',sold:26},
+    {id:'v2',name:'尖椒干豆腐',price:2,emoji:'🫑',bg:'#e4f2dc',sold:19},
+    {id:'v3',name:'拔丝地瓜',price:2,emoji:'🍠',bg:'#fbe7d8',sold:14,isNew:true},
+  ]},
+  {name:'爽口小菜', items:[
+    {id:'s1',name:'东北大拉皮',price:2,emoji:'🥗',bg:'#e7f3e2',sold:11},
+    {id:'s2',name:'老虎菜',price:1,emoji:'🥬',bg:'#e2f1e6',sold:8},
+  ]},
+  {name:'碳水脑袋', items:[
+    {id:'c1',name:'酸菜猪肉饺子',price:2,emoji:'🥟',bg:'#fdeede',sold:28},
+    {id:'c2',name:'粘豆包',price:1,emoji:'🥮',bg:'#f8ecd4',sold:9},
+  ]},
+  {name:'甜心时间', items:[
+    {id:'d1',name:'蛋挞',price:1,emoji:'🥧',bg:'#fff0d9',sold:0,isNew:true},
+    {id:'d2',name:'草莓奶油蛋糕',price:1,emoji:'🍰',bg:'#ffe4ec',sold:0,isNew:true},
+    {id:'d3',name:'千层蛋糕',price:1,emoji:'🍮',bg:'#fff3da',sold:0,isNew:true},
+  ]},
+  {name:'快乐源泉', items:[
+    {id:'k1',name:'奶茶',price:1,emoji:'🧋',bg:'#f3e7da',sold:0,isNew:true},
+    {id:'k2',name:'大白梨汽水',price:1,emoji:'🥤',bg:'#e6f2f4',sold:5},
+  ]},
+];
+const ALL = CATS.flatMap(c=>c.items);
+const byId = Object.fromEntries(ALL.map(i=>[i.id,i]));
+const MEALS = [{day:0,meal:'午餐'},{day:0,meal:'晚餐'},{day:1,meal:'午餐'},{day:1,meal:'晚餐'}];
+
+/* ================= 状态 ================= */
+const $ = s=>document.querySelector(s);
+let cart = {};
+let balance = Number(localStorage.getItem('hk_balance') ?? 1888);
+let orders = JSON.parse(localStorage.getItem('hk_orders') || '[]');
+let activeTab = 'menu';
+let mealChoice = 0;
+let noteDraft = '';
+function save(){ localStorage.setItem('hk_balance', balance); localStorage.setItem('hk_orders', JSON.stringify(orders)); }
+const money = n=>n.toFixed(2);
+const esc = s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const cartCount = ()=>Object.values(cart).reduce((a,b)=>a+b,0);
+const cartTotal = ()=>Object.entries(cart).reduce((a,[id,q])=>a+byId[id].price*q,0);
+
+/* ================= 菜单渲染 ================= */
+function renderCats(){
+  $('#cats').innerHTML = CATS.map((c,i)=>`<button class="cat${i===0?' active':''}" id="cat-${i}" onclick="scrollToCat(${i})">${c.name}</button>`).join('');
+}
+function renderDishes(){
+  $('#dishes').innerHTML = CATS.map((c,i)=>`
+    <div class="sec" id="sec-${i}">
+      <div class="sec-title">${c.name} (${c.items.length})</div>
+      ${c.items.map(it=>{
+        const q = cart[it.id]||0;
+        return `<div class="dish">
+          <div class="dish-img" style="background:${it.bg}">${it.isNew?'<i class="ribbon">NEW</i>':''}${it.emoji}</div>
+          <div class="dish-info">
+            <div class="dish-name">${it.name}</div>
+            <div class="dish-sub">月销售 ${it.sold}</div>
+            <div class="dish-bottom">
+              ${coin()} <span class="price">${money(it.price)}</span>
+              <div class="stepper">
+                ${q?`<button class="btn-sub" onclick="sub('${it.id}')">−</button><span class="qty">${q}</span>`:''}
+                <button class="btn-add" onclick="add('${it.id}')">＋</button>
+              </div>
+            </div>
+          </div>
+        </div>`;
+      }).join('')}
+    </div>`).join('');
+}
+function setActiveCat(i){
+  document.querySelectorAll('.cat').forEach((el,j)=>el.classList.toggle('active', j===i));
+}
+function scrollToCat(i){
+  setActiveCat(i);
+  spyLock = true;
+  document.getElementById('sec-'+i).scrollIntoView({behavior:'smooth', block:'start'});
+  setTimeout(()=>spyLock=false, 600);
+}
+let spyLock = false;
+window.addEventListener('scroll', ()=>{
+  if(spyLock || activeTab!=='menu' || $('#page-main').classList.contains('hidden')) return;
+  let idx = 0;
+  CATS.forEach((c,i)=>{
+    const el = document.getElementById('sec-'+i);
+    if(el && el.getBoundingClientRect().top <= 120) idx = i;
+  });
+  setActiveCat(idx);
+});
+
+/* ================= 购物车 ================= */
+function add(id){ cart[id]=(cart[id]||0)+1; refreshMenu(); }
+function sub(id){ if(!cart[id]) return; cart[id]--; if(!cart[id]) delete cart[id]; refreshMenu(); }
+function refreshMenu(){
+  renderDishes(); renderBar();
+  if(!$('#sheet').classList.contains('hidden')) renderSheet();
+}
+function renderBar(){
+  const n = cartCount(), t = cartTotal();
+  $('#balanceTxt').textContent = money(balance);
+  $('#cartTotalTxt').innerHTML = `${coin(16)} ${money(t)}`;
+  const badge = $('#cartBadge');
+  badge.classList.toggle('hidden', n===0);
+  badge.textContent = n;
+}
+function toggleSheet(){
+  if($('#sheet').classList.contains('hidden')) openSheet(); else closeSheet();
+}
+function openSheet(){
+  if(!cartCount()){ toast('购物车还是空的哦 🎀'); return; }
+  renderSheet();
+  $('#mask').classList.remove('hidden');
+  $('#sheet').classList.remove('hidden');
+}
+function closeSheet(){
+  $('#mask').classList.add('hidden');
+  $('#sheet').classList.add('hidden');
+}
+function renderSheet(){
+  const entries = Object.entries(cart);
+  if(!entries.length){ closeSheet(); return; }
+  $('#sheet').innerHTML = `
+    <div class="sheet-head"><span>🎀 已选好吃的</span><button class="btn-clear" onclick="clearCart()">🗑 清空</button></div>
+    ${entries.map(([id,q])=>{
+      const it = byId[id];
+      return `<div class="sheet-item">
+        <div class="si-img" style="background:${it.bg}">${it.emoji}</div>
+        <div style="flex:1">
+          <div class="si-name">${it.name}</div>
+          <div class="si-price">${coin(12)} ${money(it.price)}</div>
+        </div>
+        <div class="stepper">
+          <button class="btn-sub" onclick="sub('${id}')">−</button>
+          <span class="qty">${q}</span>
+          <button class="btn-add" onclick="add('${id}')">＋</button>
+        </div>
+      </div>`;
+    }).join('')}`;
+}
+function clearCart(){ cart = {}; refreshMenu(); closeSheet(); toast('已清空 🧹'); }
+function randomOrder(){
+  const it = ALL[Math.floor(Math.random()*ALL.length)];
+  cart[it.id] = (cart[it.id]||0)+1;
+  refreshMenu();
+  toast(`🎲 命运的安排：${it.name}`);
+}
+function recharge(){
+  if(confirm('要给小土豆钱包补充 888 吗？💰')){
+    balance += 888; save(); renderBar();
+    if(!$('#page-checkout').classList.contains('hidden')) renderCheckout();
+    toast('已到账 888 个小土豆 💰');
+  }
+}
+
+/* ================= 页面切换 ================= */
+function showPage(p){
+  closeSheet();
+  ['main','checkout','detail'].forEach(x=>$('#page-'+x).classList.toggle('hidden', x!==p));
+  window.scrollTo(0,0);
+  updateBar();
+}
+function switchTab(t){
+  activeTab = t;
+  ['menu','orders','about'].forEach(x=>{
+    $('#tab-'+x).classList.toggle('hidden', x!==t);
+    $('#tabBtn-'+x).classList.toggle('active', x===t);
+  });
+  if(t==='orders') renderOrders();
+  window.scrollTo(0,0);
+  updateBar();
+}
+function updateBar(){
+  const show = !$('#page-main').classList.contains('hidden') && activeTab==='menu';
+  $('#bottomBar').classList.toggle('hidden', !show);
+}
+
+/* ================= 结算 ================= */
+function goCheckout(){
+  if(!cartCount()){ toast('先选点好吃的吧～'); return; }
+  noteDraft = '';
+  renderCheckout();
+  showPage('checkout');
+}
+function pickMeal(i){
+  const ta = $('#noteInput');
+  if(ta) noteDraft = ta.value;
+  mealChoice = i;
+  renderCheckout();
+}
+function fmtMeal(m){
+  const d = new Date(Date.now() + m.day*86400000);
+  const p = n=>String(n).padStart(2,'0');
+  return `${d.getFullYear()}年${p(d.getMonth()+1)}月${p(d.getDate())}日 (${m.day?'明天':'今天'}) ${m.meal}`;
+}
+function renderCheckout(){
+  const items = Object.entries(cart).map(([id,q])=>({...byId[id], qty:q}));
+  const total = cartTotal();
+  $('#page-checkout').innerHTML = `
+    <div class="sub-head"><button class="back" onclick="showPage('main')">←</button>确认订单<span class="head-bow">🎀</span></div>
+    <div class="card">
+      <div class="card-title">🕐 预约出餐时间</div>
+      <div class="chips">
+        ${MEALS.map((m,i)=>`<button class="chip${i===mealChoice?' on':''}" onclick="pickMeal(${i})">${m.day?'明天':'今天'} · ${m.meal}</button>`).join('')}
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">📝 下单备注</div>
+      <textarea id="noteInput" placeholder="想对小厨师说点什么～（比如：锅包肉多挂点汁）">${esc(noteDraft)}</textarea>
+    </div>
+    <div class="card">
+      <div class="card-title">🧺 菜品清单</div>
+      ${items.map(i=>`
+        <div class="oi">
+          <div class="oi-img" style="background:${i.bg}">${i.emoji}</div>
+          <div><div class="oi-name">${i.name}</div><div class="oi-qty">x ${i.qty}</div></div>
+          <div class="oi-price">${coin(14)} ${money(i.price*i.qty)}</div>
+        </div>`).join('')}
+      <div class="o-total"><span>共${items.reduce((a,b)=>a+b.qty,0)}个菜</span><span class="sum">共计 ${coin(16)} <b>${money(total)}</b></span></div>
+    </div>
+    <div class="card">
+      <div class="info-row"><span class="lab">我的小土豆余额</span><span class="val">${coin(14)} ${money(balance)}</span></div>
+      <div class="info-row"><span class="lab">本单合计</span><span class="val" style="color:#e8365f;font-weight:800">${coin(14)} ${money(total)}</span></div>
+    </div>
+    <div class="submit-wrap"><button class="btn-primary" onclick="submitOrder()">🎀 提交订单</button></div>`;
+}
+function submitOrder(){
+  const items = Object.entries(cart).map(([id,q])=>({...byId[id], qty:q}));
+  if(!items.length){ toast('先选点好吃的吧～'); return; }
+  const total = cartTotal();
+  if(total > balance){ toast('小土豆不够啦，点余额可以补充哦 🥺'); return; }
+  const note = ($('#noteInput')?.value || '').trim();
+  balance -= total;
+  const order = {
+    no: '353' + String(Math.floor(Math.random()*1e7)).padStart(7,'0'),
+    timeLabel: fmtMeal(MEALS[mealChoice]),
+    status: '已完成',
+    buyer: '小桃奈奈',
+    note: note || '无',
+    items: items.map(i=>({id:i.id,name:i.name,emoji:i.emoji,bg:i.bg,price:i.price,qty:i.qty})),
+    total,
+  };
+  orders.unshift(order);
+  cart = {};
+  save();
+  renderDishes(); renderBar(); updateCounts();
+  renderDetail(order);
+  showPage('detail');
+  hearts();
+  toast('下单成功！小厨师已经开工啦 👩‍🍳');
+}
+
+/* ================= 订单 ================= */
+function renderDetail(o){
+  $('#page-detail').innerHTML = `
+    <div class="sub-head"><button class="back" onclick="backFromDetail()">←</button>订单详情<span class="head-bow">🎀</span></div>
+    <div class="card">
+      <div class="card-title">📄 订单基础信息</div>
+      <div class="info-row"><span class="lab">订单编号</span><span class="val">${o.no}</span></div>
+      <div class="info-row"><span class="lab">预约出餐时间</span><span class="val">${o.timeLabel}</span></div>
+      <div class="info-row"><span class="lab">订单状态</span><span class="pill">${o.status}</span></div>
+      <div class="info-row"><span class="lab">下单人</span><span class="buyer"><span class="mini-av">${KITTY}</span>${o.buyer}</span></div>
+      <div class="info-row"><span class="lab">下单备注</span><span class="val">${esc(o.note)}</span></div>
+    </div>
+    <div class="card">
+      <div class="card-title">🎀 小桃奈奈的专属厨房</div>
+      ${o.items.map(i=>`
+        <div class="oi">
+          <div class="oi-img" style="background:${i.bg}">${i.emoji}</div>
+          <div><div class="oi-name">${i.name}</div><div class="oi-qty">x ${i.qty}</div></div>
+          <div class="oi-price">${coin(14)} ${money(i.price*i.qty)}</div>
+        </div>`).join('')}
+      <div class="o-total"><span>共${o.items.reduce((a,b)=>a+b.qty,0)}个菜</span><span class="sum">共计 ${coin(16)} <b>${money(o.total)}</b></span></div>
+    </div>
+    <div class="submit-wrap"><button class="btn-primary" onclick="shareOrder('${o.no}')">💌 分享订单</button></div>`;
+}
+function backFromDetail(){
+  switchTab('orders');
+  showPage('main');
+}
+function openDetail(no){
+  const o = orders.find(x=>x.no===no);
+  if(!o) return;
+  renderDetail(o);
+  showPage('detail');
+}
+function renderOrders(){
+  const el = $('#tab-orders');
+  if(!orders.length){
+    el.innerHTML = `<div class="empty"><div class="big-kitty">${KITTY}</div>还没有订单哦<br>快去点一份爱心餐吧～ 🎀</div>`;
+    return;
+  }
+  el.innerHTML = orders.map(o=>`
+    <div class="card order-card" onclick="openDetail('${o.no}')">
+      <div class="oc-top"><span>订单号 ${o.no}</span><span class="pill">${o.status}</span></div>
+      <div class="oc-time">🕐 ${o.timeLabel}</div>
+      <div class="oc-emojis">${o.items.slice(0,7).map(i=>`<span style="background:${i.bg}">${i.emoji}</span>`).join('')}</div>
+      <div class="oc-foot"><span>共${o.items.reduce((a,b)=>a+b.qty,0)}个菜</span><b>${coin(14)} ${money(o.total)}</b></div>
+    </div>`).join('') + '<div style="height:30px"></div>';
+}
+function renderAbout(){
+  $('#tab-about').innerHTML = `
+    <div class="card about" style="text-align:center">
+      <div class="about-kitty">${KITTY}</div>
+      <h3>小桃奈奈的专属厨房</h3>
+      <p>幸福就是一起吃饭，吃好多好多顿饭～</p>
+      <div class="info-row"><span class="lab">主厨</span><span>小桃奈奈 🎀</span></div>
+      <div class="info-row"><span class="lab">招牌</span><span>东北菜 × 甜心下午茶</span></div>
+      <div class="info-row"><span class="lab">营业时间</span><span>想你的每一天 · 24 小时</span></div>
+      <div class="info-row"><span class="lab">支付方式</span><span>小土豆 & 一个抱抱</span></div>
+    </div>`;
+}
+
+/* ================= 分享 / 提示 / 特效 ================= */
+async function copyText(t, ok){
+  try{ await navigator.clipboard.writeText(t); toast(ok); }
+  catch(e){ toast(ok); }
+}
+function shareKitchen(){
+  copyText('🎀 小桃奈奈的专属厨房 —— 幸福就是一起吃饭，吃好多好多顿饭～', '已复制，去发给你的宝贝吧 💌');
+}
+function shareOrder(no){
+  const o = orders.find(x=>x.no===no);
+  if(!o) return;
+  const t = `🎀 小桃奈奈的专属厨房 · 订单${o.no}\n${o.items.map(i=>`${i.name} x${i.qty}`).join(' / ')}\n共计 ${money(o.total)} 个小土豆～`;
+  copyText(t, '订单已复制，去炫耀一下吧 💌');
+}
+let toastTimer = null;
+function toast(msg){
+  const el = $('#toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>el.classList.remove('show'), 1800);
+}
+function hearts(){
+  const icons = ['💗','🎀','💖','🌸','💕'];
+  for(let i=0;i<16;i++){
+    const s = document.createElement('span');
+    s.className = 'heart';
+    s.textContent = icons[i%icons.length];
+    s.style.left = (8+Math.random()*84)+'%';
+    s.style.animationDelay = (Math.random()*0.6)+'s';
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(), 2600);
+  }
+}
+
+/* ================= 初始化 ================= */
+function updateCounts(){
+  $('#cntMenu').textContent = ALL.length;
+  $('#cntOrders').textContent = orders.length;
+}
+$('#avatarBox').innerHTML = KITTY;
+$('#bannerKitty').innerHTML = KITTY;
+renderCats();
+renderDishes();
+renderBar();
+renderAbout();
+updateCounts();
+updateBar();
+</script>
+</body>
+</html>
